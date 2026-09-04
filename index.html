@@ -8,8 +8,8 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background-color: #0d1117;
-    color: #f3f4f6;
+    background-color: #15222b;
+    color: #f1f5f9;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.45;
     padding-bottom: 80px;
@@ -18,12 +18,12 @@
 
   /* TOP ALERT STRIP */
   .alert-bar {
-    background: linear-gradient(90deg, #d84315, #ff5722, #d84315);
-    color: #ffffff;
+    background: linear-gradient(90deg, #e65100, #ff5d00, #e65100);
+    color: #fff5cb;
     font-size: 11px;
     font-weight: 800;
     text-align: center;
-    padding: 7px 12px;
+    padding: 8px 12px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
   }
@@ -33,73 +33,71 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(13, 17, 23, 0.96);
+    background: rgba(21, 34, 43, 0.95);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid #21262d;
+    border-bottom: 1px solid #283e4c;
     padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .brand-logo-wrap {
+  .brand-logo-img {
     width: 44px;
     height: 44px;
     min-width: 44px;
-    background: #1c2331;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #ff5722;
-    box-shadow: 0 0 10px rgba(255, 87, 34, 0.35);
-    overflow: hidden;
+    object-fit: cover;
+    border: 1.5px solid #ff5d00;
+    box-shadow: 0 0 10px rgba(255, 93, 0, 0.4);
+    background: #1e2d37;
+    display: block;
   }
-  .brand-logo-wrap i { color: #ff5722; font-size: 20px; }
   .brand-text h1 {
     font-size: 15px;
     font-weight: 900;
-    letter-spacing: 0.2px;
-    color: #ffffff;
+    letter-spacing: 0.3px;
+    color: #fff5cb;
     text-transform: uppercase;
   }
   .brand-text span {
     font-size: 9.5px;
-    color: #ff8a65;
+    color: #ff5d00;
     display: block;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.5px;
   }
   .header-btn {
-    background: #ff5722;
-    color: white;
-    padding: 7px 13px;
+    background: #ff5d00;
+    color: #fff5cb;
+    padding: 7px 14px;
     border-radius: 20px;
     font-size: 11.5px;
     font-weight: 800;
     display: flex;
     align-items: center;
     gap: 5px;
+    box-shadow: 0 2px 10px rgba(255, 93, 0, 0.3);
   }
 
   /* HERO */
   .hero {
     position: relative;
-    padding: 44px 16px 32px;
+    padding: 42px 16px 30px;
     text-align: center;
-    background: radial-gradient(circle at center, rgba(255, 87, 34, 0.16) 0%, rgba(13, 17, 23, 0.98) 75%), #111620;
-    border-bottom: 1px solid #21262d;
+    background: radial-gradient(circle at center, rgba(255, 93, 0, 0.18) 0%, rgba(21, 34, 43, 0.98) 75%), #1e2d37;
+    border-bottom: 1px solid #283e4c;
   }
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 87, 34, 0.12);
-    border: 1px solid rgba(255, 87, 34, 0.35);
+    background: rgba(255, 93, 0, 0.15);
+    border: 1px solid rgba(255, 93, 0, 0.4);
     padding: 5px 14px;
     border-radius: 20px;
     font-size: 10.5px;
-    color: #ff7043;
+    color: #ff7315;
     font-weight: 800;
     margin-bottom: 14px;
     text-transform: uppercase;
@@ -109,17 +107,20 @@
     font-weight: 900;
     line-height: 1.2;
     margin-bottom: 8px;
-    color: #ffffff;
+    color: #fff5cb;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
   }
   .hero p.tagline {
     font-style: italic;
-    color: #ffab91;
+    color: #ff914d;
     font-size: 13px;
     margin-bottom: 12px;
+    font-weight: 600;
   }
   .hero p.desc {
     font-size: 12.5px;
-    color: #9ca3af;
+    color: #cbd5e1;
     margin-bottom: 22px;
     max-width: 480px;
     margin-inline: auto;
@@ -130,24 +131,24 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: linear-gradient(135deg, #ff5722, #e64a19);
-    color: white;
+    background: linear-gradient(135deg, #ff5d00, #e65100);
+    color: #fff5cb;
     font-weight: 800;
     font-size: 13.5px;
     padding: 13px 20px;
     border-radius: 30px;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.35);
+    box-shadow: 0 4px 15px rgba(255, 93, 0, 0.4);
   }
   .btn-secondary {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: #161b22;
-    border: 1px solid #30363d;
-    color: #f3f4f6;
+    background: #1e2d37;
+    border: 1px solid #365366;
+    color: #fff5cb;
     font-weight: 700;
     font-size: 13.5px;
     padding: 12px 20px;
@@ -158,20 +159,20 @@
   .stats-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    background: #111620;
-    border-bottom: 1px solid #21262d;
+    background: #192833;
+    border-bottom: 1px solid #283e4c;
     text-align: center;
     padding: 14px 8px;
   }
-  .stat-item h4 { font-size: 19px; font-weight: 900; color: #ff7043; }
-  .stat-item p { font-size: 10px; color: #8b949e; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+  .stat-item h4 { font-size: 19px; font-weight: 900; color: #ff7315; }
+  .stat-item p { font-size: 10px; color: #94a3b8; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
 
-  /* SECTION COMMON */
-  .section { padding: 32px 16px; border-bottom: 1px solid #21262d; }
-  .section-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; color: #ffffff; text-transform: uppercase; letter-spacing: 0.3px; }
-  .section-desc { font-size: 12px; color: #8b949e; margin-bottom: 18px; }
+  /* SECTIONS */
+  .section { padding: 32px 16px; border-bottom: 1px solid #283e4c; }
+  .section-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; color: #fff5cb; text-transform: uppercase; letter-spacing: 0.3px; }
+  .section-desc { font-size: 12px; color: #94a3b8; margin-bottom: 18px; }
 
-  /* MENU BADGES */
+  /* VEG / NON-VEG ICONS */
   .marker {
     display: inline-flex;
     align-items: center;
@@ -199,26 +200,26 @@
   .signature-scroller::-webkit-scrollbar { display: none; }
   .signature-card {
     flex: 0 0 250px;
-    background: #161b22;
-    border: 1px solid #30363d;
+    background: #1e2d37;
+    border: 1px solid #365366;
     border-radius: 12px;
     overflow: hidden;
   }
   .signature-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
   .signature-body { padding: 12px; }
-  .signature-tag { font-size: 9px; font-weight: 800; color: #ff7043; text-transform: uppercase; margin-bottom: 3px; }
-  .signature-title { font-size: 13.5px; font-weight: 800; color: #ffffff; display: flex; align-items: center; }
-  .signature-sub { font-size: 11px; color: #8b949e; margin-top: 3px; line-height: 1.35; }
-  .signature-price { font-size: 13.5px; font-weight: 900; color: #ffab91; margin-top: 6px; }
+  .signature-tag { font-size: 9px; font-weight: 800; color: #ff7315; text-transform: uppercase; margin-bottom: 3px; }
+  .signature-title { font-size: 13.5px; font-weight: 800; color: #fff5cb; display: flex; align-items: center; }
+  .signature-sub { font-size: 11px; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
+  .signature-price { font-size: 13.5px; font-weight: 900; color: #ff7315; margin-top: 6px; }
 
   /* SEARCH & TABS */
   .menu-search {
     width: 100%;
-    background: #161b22;
-    border: 1px solid #30363d;
+    background: #1e2d37;
+    border: 1px solid #365366;
     padding: 12px 14px;
     border-radius: 25px;
-    color: white;
+    color: #fff5cb;
     font-size: 13px;
     outline: none;
     margin-bottom: 12px;
@@ -238,15 +239,15 @@
     border-radius: 20px;
     font-size: 11.5px;
     font-weight: 700;
-    background: #161b22;
-    border: 1px solid #30363d;
-    color: #8b949e;
+    background: #1e2d37;
+    border: 1px solid #365366;
+    color: #94a3b8;
     cursor: pointer;
   }
   .tab-btn.active {
-    background: #ff5722;
-    border-color: #ff5722;
-    color: #fff;
+    background: #ff5d00;
+    border-color: #ff5d00;
+    color: #fff5cb;
   }
 
   /* MENU ROWS */
@@ -255,29 +256,29 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    background: #161b22;
-    border: 1px solid #21262d;
+    background: #1e2d37;
+    border: 1px solid #283e4c;
     border-radius: 10px;
     padding: 12px 14px;
     gap: 10px;
   }
   .item-info { flex: 1; min-width: 0; }
-  .item-info h5 { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; color: #ffffff; }
-  .item-info p { font-size: 11px; color: #8b949e; margin-top: 3px; line-height: 1.35; }
+  .item-info h5 { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; color: #fff5cb; }
+  .item-info p { font-size: 11px; color: #94a3b8; margin-top: 3px; line-height: 1.35; }
   .item-pricing { text-align: right; flex-shrink: 0; }
-  .price-val { font-size: 13.5px; font-weight: 900; color: #ff8a65; }
-  .price-tag { font-size: 9.5px; color: #6e7681; text-transform: uppercase; margin-top: 2px; }
+  .price-val { font-size: 13.5px; font-weight: 900; color: #ff7315; }
+  .price-tag { font-size: 9.5px; color: #64748b; text-transform: uppercase; margin-top: 2px; }
 
   /* FORM */
   .form-group { margin-bottom: 12px; }
-  .form-group label { display: block; font-size: 10.5px; color: #8b949e; margin-bottom: 5px; text-transform: uppercase; font-weight: 800; }
+  .form-group label { display: block; font-size: 10.5px; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase; font-weight: 800; }
   .form-control {
     width: 100%;
-    background: #161b22;
-    border: 1px solid #30363d;
+    background: #1e2d37;
+    border: 1px solid #365366;
     padding: 12px;
     border-radius: 8px;
-    color: white;
+    color: #fff5cb;
     font-size: 13px;
     outline: none;
   }
@@ -289,9 +290,9 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(13, 17, 23, 0.98);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid #21262d;
+    background: rgba(21, 34, 43, 0.98);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid #283e4c;
     padding: 10px 14px;
     display: flex;
     gap: 8px;
@@ -310,9 +311,10 @@
     justify-content: center;
     gap: 5px;
   }
-  .f-call { background: #161b22; border: 1px solid #30363d; color: white; }
-  .f-dir { background: #1b222d; border: 1px solid #2c3e50; color: #60a5fa; }
-  .f-wa { background: #ff5722; color: white; }
+  .f-call { background: #1e2d37; border: 1px solid #365366; color: #fff5cb; }
+  .f-zomato { background: #cb202d; color: #ffffff; }
+  .f-dir { background: #263845; border: 1px solid #3d596e; color: #60a5fa; }
+  .f-wa { background: #ff5d00; color: #fff5cb; }
 </style>
 </head>
 <body>
@@ -323,9 +325,7 @@
 
 <header>
   <div class="brand">
-    <div class="brand-logo-wrap">
-      <i class="fa-solid fa-fire-flame-curved"></i>
-    </div>
+    <img src="https://i.ibb.co/66HGskw/470470333-929217985814821-1773699036536544429-n.jpg" alt="Grill Craft Co. Logo" class="brand-logo-img">
     <div class="brand-text">
       <h1>Grill Craft Co.</h1>
       <span>EST 2024 • Nashik</span>
@@ -337,17 +337,20 @@
 </header>
 
 <div class="hero">
-  <div class="badge"><i class="fa-solid fa-utensils"></i> Handcrafted Gourmet Grills</div>
+  <div class="badge"><i class="fa-solid fa-fire-flame-curved"></i> Handcrafted Gourmet Grills</div>
   <h2>Flavours Fired With Passion</h2>
   <p class="tagline">"Grilled With Passion, Served With Love"</p>
   <p class="desc">Drinks poured with precision, artisan flame grills, global tandoor recipes, and unforgettable dining vibes at Krishi Nagar, Nashik.</p>
   
   <div class="hero-cta">
     <a href="#resSection" class="btn-primary">
-      <i class="fa-brands fa-whatsapp"></i> Reserve a Table Instantly
+      <i class="fa-brands fa-whatsapp"></i> Reserve Table on WhatsApp
     </a>
-    <a href="https://g.co/kgs/ngeUKJG" target="_blank" class="btn-secondary">
-      <i class="fa-solid fa-diamond-turn-right" style="color:#60a5fa;"></i> Google Directions & Reviews
+    <a href="https://zomato.onelink.me/xqzv/n6hu82b7" target="_blank" class="btn-secondary" style="background:#cb202d; border-color:#e23744; color:#fff;">
+      <i class="fa-solid fa-bag-shopping"></i> Order Online on Zomato
+    </a>
+    <a href="https://maps.app.goo.gl/PGiqDkyP4YQnGUoc7?g_st=ac" target="_blank" class="btn-secondary">
+      <i class="fa-solid fa-diamond-turn-right" style="color:#ff7315;"></i> Google Directions & Location
     </a>
   </div>
 </div>
@@ -407,7 +410,7 @@
       <div class="signature-body">
         <span class="signature-tag">Southern Heat</span>
         <div class="signature-title"><span class="marker marker-nonveg"></span> Crispy Fried Nashville Chicken</div>
-        <div class="signature-sub">Batter & panko crumb deep fried crispy, grilled pineapple, cheesy ranch & corn salad.</div>
+        <div class="signature-sub">Batter & panko crumb deep fried, grilled pineapple, cheesy ranch & corn salad.</div>
         <div class="signature-price">₹480 / ₹940</div>
       </div>
     </div>
@@ -433,7 +436,7 @@
 
 <div class="section" id="resSection">
   <h3 class="section-title">Reserve A Table</h3>
-  <p class="section-desc">Get priority seating and unlock dinner dining offers.</p>
+  <p class="section-desc">Priority seating & ambient booth reservations.</p>
 
   <form id="bookingForm">
     <div class="form-group">
@@ -468,8 +471,8 @@
   </form>
 </div>
 
-<footer style="padding: 24px 16px; text-align: center; border-top: 1px solid #21262d; color: #8b949e; font-size: 11px;">
-  <p style="color:#ff5722; font-size:14px; font-weight:900; margin-bottom:4px;">GRILL CRAFT CO.</p>
+<footer style="padding: 24px 16px; text-align: center; border-top: 1px solid #283e4c; color: #94a3b8; font-size: 11px;">
+  <p style="color:#ff5d00; font-size:14px; font-weight:900; margin-bottom:4px;">GRILL CRAFT CO.</p>
   <p>Flavours Fired With Passion, Drinks Poured With Precision</p>
   <p style="margin-top: 6px;">Ground Floor, Janaki Apartment, Krishi Nagar, Nashik</p>
   <p style="margin-top: 12px;">© Grill Craft Co. All rights reserved.</p>
@@ -477,8 +480,9 @@
 
 <div class="floating-bar">
   <a href="tel:+917987006688" class="f-call"><i class="fa-solid fa-phone"></i> Call</a>
-  <a href="https://g.co/kgs/ngeUKJG" target="_blank" class="f-dir"><i class="fa-solid fa-location-dot"></i> Maps</a>
-  <a href="#resSection" class="f-wa"><i class="fa-brands fa-whatsapp"></i> Book Table</a>
+  <a href="https://zomato.onelink.me/xqzv/n6hu82b7" target="_blank" class="f-zomato"><i class="fa-solid fa-bag-shopping"></i> Zomato</a>
+  <a href="https://maps.app.goo.gl/PGiqDkyP4YQnGUoc7?g_st=ac" target="_blank" class="f-dir"><i class="fa-solid fa-location-dot"></i> Maps</a>
+  <a href="#resSection" class="f-wa"><i class="fa-brands fa-whatsapp"></i> Reserve</a>
 </div>
 
 <script>
@@ -510,7 +514,7 @@
     const list = document.getElementById('menuList');
     if (!list) return;
     if (items.length === 0) {
-      list.innerHTML = '<div style="text-align:center; padding:25px; color:#8b949e; font-size:12px;">No dishes found matching your search.</div>';
+      list.innerHTML = '<div style="text-align:center; padding:25px; color:#94a3b8; font-size:12px;">No dishes found matching your search.</div>';
       return;
     }
     list.innerHTML = items.map(item => `
@@ -559,7 +563,6 @@
                     "👥 *Guests:* " + guests + "\n" +
                     "🪑 *Seating:* " + seat;
 
-    // Direct WhatsApp reservation route
     window.location.href = "https://api.whatsapp.com/send?phone=917987006688&text=" + encodeURIComponent(message);
   });
 
@@ -568,4 +571,3 @@
 
 </body>
 </html>
-
