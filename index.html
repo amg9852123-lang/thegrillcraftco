@@ -1,1 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grill Craft Co. | Flavours Fired With Passion</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #0d1117;
+    color: #f3f4f6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.45;
+    padding-bottom: 80px;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* TOP ALERT STRIP */
+  .alert-bar {
+    background: linear-gradient(90deg, #d84315, #ff5722, #d84315);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    padding: 7px 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 17, 23, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #21262d;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-logo-wrap {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    background: #1c2331;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ff5722;
+    box-shadow: 0 0 10px rgba(255, 87, 34, 0.35);
+    overflow: hidden;
+  }
+  .brand-logo-wrap i { color: #ff5722; font-size: 20px; }
+  .brand-text h1 {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  .brand-text span {
+    font-size: 9.5px;
+    color: #ff8a65;
+    display: block;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header-btn {
+    background: #ff5722;
+    color: white;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    padding: 44px 16px 32px;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(255, 87, 34, 0.16) 0%, rgba(13, 17, 23, 0.98) 75%), #111620;
+    border-bottom: 1px solid #21262d;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 87, 34, 0.12);
+    border: 1px solid rgba(255, 87, 34, 0.35);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 10.5px;
+    color: #ff7043;
+    font-weight: 800;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .hero h2 {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+  .hero p.tagline {
+    font-style: italic;
+    color: #ffab91;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .hero p.desc {
+    font-size: 12.5px;
+    color: #9ca3af;
+    margin-bottom: 22px;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .hero-cta { display: flex; flex-direction: column; gap: 9px; max-width: 360px; margin-inline: auto; }
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ff5722, #e64a19);
+    color: white;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 13px 20px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.35);
+  }
+  .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #f3f4f6;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 12px 20px;
+    border-radius: 30px;
+  }
+
+  /* STATS */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #111620;
+    border-bottom: 1px solid #21262d;
+    text-align: center;
+    padding: 14px 8px;
+  }
+  .stat-item h4 { font-size: 19px; font-weight: 900; color: #ff7043; }
+  .stat-item p { font-size: 10px; color: #8b949e; text-transform: uppercase; margin-top: 2px; font-weight: 700; }
+
+  /* SECTION COMMON */
+  .section { padding: 32px 16px; border-bottom: 1px solid #21262d; }
+  .section-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; color: #ffffff; text-transform: uppercase; letter-spacing: 0.3px; }
+  .section-desc { font-size: 12px; color: #8b949e; margin-bottom: 18px; }
+
+  /* MENU BADGES */
+  .marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    border: 1.5px solid;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+  .marker-veg { border-color: #22c55e; }
+  .marker-veg::after { content: ''; display: block; width: 5px; height: 5px; background: #22c55e; border-radius: 50%; }
+  .marker-nonveg { border-color: #ef4444; }
+  .marker-nonveg::after { content: ''; display: block; width: 5px; height: 5px; background: #ef4444; border-radius: 50%; }
+
+  /* SIGNATURE SCROLLER */
+  .signature-scroller {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .signature-scroller::-webkit-scrollbar { display: none; }
+  .signature-card {
+    flex: 0 0 250px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .signature-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+  .signature-body { padding: 12px; }
+  .signature-tag { font-size: 9px; font-weight: 800; color: #ff7043; text-transform: uppercase; margin-bottom: 3px; }
+  .signature-title { font-size: 13.5px; font-weight: 800; color: #ffffff; display: flex; align-items: center; }
+  .signature-sub { font-size: 11px; color: #8b949e; margin-top: 3px; line-height: 1.35; }
+  .signature-price { font-size: 13.5px; font-weight: 900; color: #ffab91; margin-top: 6px; }
+
+  /* SEARCH & TABS */
+  .menu-search {
+    width: 100%;
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 12px 14px;
+    border-radius: 25px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .tab-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+  .tab-row::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #8b949e;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: #ff5722;
+    border-color: #ff5722;
+    color: #fff;
+  }
+
+  /* MENU ROWS */
+  .menu-list { display: flex; flex-direction: column; gap: 10px; }
+  .menu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 10px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .item-info { flex: 1; min-width: 0; }
+  .item-info h5 { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; color: #ffffff; }
+  .item-info p { font-size: 11px; color: #8b949e; margin-top: 3px; line-height: 1.35; }
+  .item-pricing { text-align: right; flex-shrink: 0; }
+  .price-val { font-size: 13.5px; font-weight: 900; color: #ff8a65; }
+  .price-tag { font-size: 9.5px; color: #6e7681; text-transform: uppercase; margin-top: 2px; }
+
+  /* FORM */
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 10.5px; color: #8b949e; margin-bottom: 5px; text-transform: uppercase; font-weight: 800; }
+  .form-control {
+    width: 100%;
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    outline: none;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* FLOATING BOTTOM BAR */
+  .floating-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(13, 17, 23, 0.98);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #21262d;
+    padding: 10px 14px;
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+  }
+  .floating-bar a {
+    flex: 1;
+    text-align: center;
+    padding: 11px 0;
+    border-radius: 25px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .f-call { background: #161b22; border: 1px solid #30363d; color: white; }
+  .f-dir { background: #1b222d; border: 1px solid #2c3e50; color: #60a5fa; }
+  .f-wa { background: #ff5722; color: white; }
+</style>
+</head>
+<body>
+
+<div class="alert-bar">
+  🔥 Flat 20% Off On Total Bill • Live Chargrilled Flavours
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo-wrap">
+      <i class="fa-solid fa-fire-flame-curved"></i>
+    </div>
+    <div class="brand-text">
+      <h1>Grill Craft Co.</h1>
+      <span>EST 2024 • Nashik</span>
+    </div>
+  </div>
+  <a href="#resSection" class="header-btn">
+    <i class="fa-solid fa-calendar-check"></i> Book Table
+  </a>
+</header>
+
+<div class="hero">
+  <div class="badge"><i class="fa-solid fa-utensils"></i> Handcrafted Gourmet Grills</div>
+  <h2>Flavours Fired With Passion</h2>
+  <p class="tagline">"Grilled With Passion, Served With Love"</p>
+  <p class="desc">Drinks poured with precision, artisan flame grills, global tandoor recipes, and unforgettable dining vibes at Krishi Nagar, Nashik.</p>
+  
+  <div class="hero-cta">
+    <a href="#resSection" class="btn-primary">
+      <i class="fa-brands fa-whatsapp"></i> Reserve a Table Instantly
+    </a>
+    <a href="https://g.co/kgs/ngeUKJG" target="_blank" class="btn-secondary">
+      <i class="fa-solid fa-diamond-turn-right" style="color:#60a5fa;"></i> Google Directions & Reviews
+    </a>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <h4>4.3 ★</h4>
+    <p>Google Rating</p>
+  </div>
+  <div class="stat-item">
+    <h4>20% OFF</h4>
+    <p>Dining Deals</p>
+  </div>
+  <div class="stat-item">
+    <h4>Artisan</h4>
+    <p>Live Charcoal</p>
+  </div>
+</div>
+
+<div class="section">
+  <h3 class="section-title">The Grill Master Collection</h3>
+  <p class="section-desc">Signature marinated cuts chargrilled over open coals.</p>
+
+  <div class="signature-scroller">
+    <div class="signature-card">
+      <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600" alt="GCC Special Grilled Chicken">
+      <div class="signature-body">
+        <span class="signature-tag">House Signature</span>
+        <div class="signature-title"><span class="marker marker-nonveg"></span> GCC Special Grilled Chicken</div>
+        <div class="signature-sub">Irish whiskey marinade, avocado salsa, beet & pistachio hummus, chimichurri.</div>
+        <div class="signature-price">₹490 / ₹960</div>
+      </div>
+    </div>
+
+    <div class="signature-card">
+      <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=600" alt="Texas Style Grilled Chicken">
+      <div class="signature-body">
+        <span class="signature-tag">Smoky BBQ</span>
+        <div class="signature-title"><span class="marker marker-nonveg"></span> Texas Style Grilled Chicken</div>
+        <div class="signature-sub">Roasted salsa verde, cheesy ranch sauce, muhamarra, cheesy nachos & salad.</div>
+        <div class="signature-price">₹460 / ₹890</div>
+      </div>
+    </div>
+
+    <div class="signature-card">
+      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600" alt="Jamaican Grilled Chicken">
+      <div class="signature-body">
+        <span class="signature-tag">Carribean Jerk</span>
+        <div class="signature-title"><span class="marker marker-nonveg"></span> Jamaican Jerk Grilled Chicken</div>
+        <div class="signature-sub">Jerky rub, pineapple salsa, cowboy dipping sauce, garlic & jalapeno hummus.</div>
+        <div class="signature-price">₹460 / ₹890</div>
+      </div>
+    </div>
+
+    <div class="signature-card">
+      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600" alt="Crispy Fried Nashville Chicken">
+      <div class="signature-body">
+        <span class="signature-tag">Southern Heat</span>
+        <div class="signature-title"><span class="marker marker-nonveg"></span> Crispy Fried Nashville Chicken</div>
+        <div class="signature-sub">Batter & panko crumb deep fried crispy, grilled pineapple, cheesy ranch & corn salad.</div>
+        <div class="signature-price">₹480 / ₹940</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3 class="section-title">Explore The Menu</h3>
+  <p class="section-desc">Search through our flame-fired poultry, mains, and desserts.</p>
+
+  <input type="text" id="menuSearch" class="menu-search" placeholder="🔍 Search dishes (e.g. Texas, Tandoori, Thai, Sizzling Brownie)..." onkeyup="filterMenu()">
+
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="setCategory('all', this)">All Items</button>
+    <button class="tab-btn" onclick="setCategory('poultry', this)">Poultry & Grills</button>
+    <button class="tab-btn" onclick="setCategory('appetizers', this)">Starters & Kebabs</button>
+    <button class="tab-btn" onclick="setCategory('mains', this)">Indian Mains</button>
+    <button class="tab-btn" onclick="setCategory('drinks_dessert', this)">Drinks & Desserts</button>
+  </div>
+
+  <div class="menu-list" id="menuList"></div>
+</div>
+
+<div class="section" id="resSection">
+  <h3 class="section-title">Reserve A Table</h3>
+  <p class="section-desc">Get priority seating and unlock dinner dining offers.</p>
+
+  <form id="bookingForm">
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="cname" required placeholder="e.g. Sameer Kulkarni" class="form-control">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="cphone" required placeholder="Enter 10-digit mobile number" class="form-control">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="cdate" required class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Guests</label>
+        <input type="number" id="cguests" min="1" max="25" value="2" class="form-control">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Seating Preference</label>
+      <select id="cseat" class="form-control">
+        <option value="Brick & Neon Ambient Booth">Brick & Neon Ambient Booth</option>
+        <option value="Courtyard Garden Seating">Courtyard Garden Seating</option>
+        <option value="Family Dining Area">Family Dining Area</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">
+      <i class="fa-brands fa-whatsapp"></i> Confirm Reservation on WhatsApp
+    </button>
+  </form>
+</div>
+
+<footer style="padding: 24px 16px; text-align: center; border-top: 1px solid #21262d; color: #8b949e; font-size: 11px;">
+  <p style="color:#ff5722; font-size:14px; font-weight:900; margin-bottom:4px;">GRILL CRAFT CO.</p>
+  <p>Flavours Fired With Passion, Drinks Poured With Precision</p>
+  <p style="margin-top: 6px;">Ground Floor, Janaki Apartment, Krishi Nagar, Nashik</p>
+  <p style="margin-top: 12px;">© Grill Craft Co. All rights reserved.</p>
+</footer>
+
+<div class="floating-bar">
+  <a href="tel:+917987006688" class="f-call"><i class="fa-solid fa-phone"></i> Call</a>
+  <a href="https://g.co/kgs/ngeUKJG" target="_blank" class="f-dir"><i class="fa-solid fa-location-dot"></i> Maps</a>
+  <a href="#resSection" class="f-wa"><i class="fa-brands fa-whatsapp"></i> Book Table</a>
+</div>
+
+<script>
+  const GCC_MENU = [
+    { n: "GCC Special Grilled Chicken", d: "Irish whiskey marinade, avocado salsa, beet & pistachio hummus, chimichurri sauce, chips", p: "₹490 / ₹960", tag: "Half / Full", c: "poultry", v: false },
+    { n: "Punjabi Style Tandoori Chicken", d: "Whole chicken in tandoori spices, chilli tomatillo salsa, mint chutney, tandoori nachos", p: "₹380 / ₹750", tag: "Half / Full", c: "poultry", v: false },
+    { n: "Texas Style Grilled Chicken", d: "Roasted salsa verde, cheesy ranch, muhamarra, cheesy nachos & lettuce salad", p: "₹460 / ₹890", tag: "Half / Full", c: "poultry", v: false },
+    { n: "Jamaican Grilled Chicken", d: "Jerky Jamaican rub, chilli pineapple salsa, cowboy dipping sauce, garlic jalapeno hummus", p: "₹460 / ₹890", tag: "Half / Full", c: "poultry", v: false },
+    { n: "Hot N Spicy Sticky Grilled Chicken", d: "Extra spicy glaze, chilli pineapple salsa, guacamole, cilantro pesto hummus", p: "₹460 / ₹890", tag: "Half / Full", c: "poultry", v: false },
+    { n: "Crispy Fried Nashville Spicy Chicken", d: "Batter & panko crumb deep fried, grilled pineapple, cheesy ranch, Carolina mustard BBQ", p: "₹480 / ₹940", tag: "Half / Full", c: "poultry", v: false },
+    { n: "Thai Coconut Grilled Chicken", d: "Coconut crusted chicken, raw papaya salad, Thai chilli peanut sauce, curry hummus", p: "₹460 / ₹890", tag: "Half / Full", c: "poultry", v: false },
+
+    { n: "Paneer Angara Tikka", d: "Smoky cottage cheese cubes charred in red spices with bell peppers and house dip", p: "₹320", tag: "Starter", c: "appetizers", v: true },
+    { n: "Chicken Popsicle Kebabs", d: "Skewered juicy minced chicken with molten cheese coating and mint salsa", p: "₹360", tag: "Starter", c: "appetizers", v: false },
+    { n: "Smoked Chicken Lollipops", d: "Foil wrapped chargrilled lollipops served on wooden skewers with tandoori dip", p: "₹340", tag: "Starter", c: "appetizers", v: false },
+
+    { n: "Indian Curry Combo (Veg)", d: "Paneer gravy, Dal Tadka, Roti/Naan, Rice, Gulab Jamun, Virgin Mojito", p: "₹249", tag: "Combo", c: "mains", v: true },
+    { n: "Indian Curry Combo (Non-Veg)", d: "Chicken starter, Chicken curry, Dal, Roti/Naan, Rice, Gulab Jamun, Virgin Mojito", p: "₹299", tag: "Combo", c: "mains", v: false },
+    { n: "Smoked Mutton Shank Rogan Josh", d: "Slow-cooked shank in aromatic saffron spiced gravy with Kashmiri chillies", p: "₹480", tag: "Main", c: "mains", v: false },
+
+    { n: "Sizzling Hot Brownie with Vanilla", d: "Warm chocolate walnut brownie served on hot cast iron with dark chocolate drizzle", p: "₹180", tag: "Dessert", c: "drinks_dessert", v: true },
+    { n: "Classic Tiramisu Cup", d: "Espresso soaked savoiardi with mascarpone cream and dark cocoa dust", p: "₹190", tag: "Dessert", c: "drinks_dessert", v: true },
+    { n: "Green Apple Martini Mocktail", d: "Crisp green apple puree, fresh lime, mint leaves and crushed iced foam", p: "₹160", tag: "Mocktail", c: "drinks_dessert", v: true }
+  ];
+
+  let currentCategory = 'all';
+
+  function renderMenu(items) {
+    const list = document.getElementById('menuList');
+    if (!list) return;
+    if (items.length === 0) {
+      list.innerHTML = '<div style="text-align:center; padding:25px; color:#8b949e; font-size:12px;">No dishes found matching your search.</div>';
+      return;
+    }
+    list.innerHTML = items.map(item => `
+      <div class="menu-row">
+        <div class="item-info">
+          <h5><span class="marker ${item.v ? 'marker-veg' : 'marker-nonveg'}"></span> ${item.n}</h5>
+          <p>${item.d}</p>
+        </div>
+        <div class="item-pricing">
+          <div class="price-val">${item.p}</div>
+          <div class="price-tag">${item.tag}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterMenu();
+  }
+
+  function filterMenu() {
+    const q = (document.getElementById('menuSearch').value || '').toLowerCase().trim();
+    const filtered = GCC_MENU.filter(i => {
+      const matchCat = (currentCategory === 'all' || i.c === currentCategory);
+      const matchQuery = i.n.toLowerCase().includes(q) || i.d.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+    renderMenu(filtered);
+  }
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('cname').value.trim();
+    const phone = document.getElementById('cphone').value.trim();
+    const date = document.getElementById('cdate').value;
+    const guests = document.getElementById('cguests').value;
+    const seat = document.getElementById('cseat').value;
+
+    const message = "Hi Grill Craft Co., I would like to reserve a table:\n\n" +
+                    "👤 *Name:* " + name + "\n" +
+                    "📞 *Contact:* " + phone + "\n" +
+                    "📅 *Date:* " + date + "\n" +
+                    "👥 *Guests:* " + guests + "\n" +
+                    "🪑 *Seating:* " + seat;
+
+    // Direct WhatsApp reservation route
+    window.location.href = "https://api.whatsapp.com/send?phone=917987006688&text=" + encodeURIComponent(message);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => renderMenu(GCC_MENU));
+</script>
+
+</body>
+</html>
 
