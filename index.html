@@ -1,1 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hotel Redstone — Digital Table Menu</title>
+  <style>
+    :root {
+      --bg: #f7f9f8;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #065f46;
+      --primary-light: #ecfdf5;
+      --primary-border: #a7f3d0;
+      --veg: #16a34a;
+      --nonveg: #dc2626;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 105px;
+      line-height: 1.4;
+    }
+
+    /* Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .table-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      color: var(--primary);
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .table-pill input {
+      width: 34px;
+      border: none;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+      border-radius: 5px;
+      padding: 2px 0;
+      outline: 1px solid var(--primary-border);
+    }
+
+    /* Big Mode Tabs: Family Dining vs Cafe & Snacks */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, 0.25);
+    }
+
+    /* Search & Veg Filter */
+    .controls-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 10px 8px 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .veg-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .veg-toggle.active {
+      border-color: var(--veg);
+      background: #f0fdf4;
+      color: var(--veg);
+    }
+
+    /* Sub-Category Pills */
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .cat-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      padding: 6px 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 12px 20px;
+    }
+
+    /* Zero-Confusion 3-Step Helper Strip */
+    .guide-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .guide-strip strong {
+      display: block;
+      color: var(--text);
+      font-size: 11.5px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 16px 0 8px;
+    }
+
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Photo Cards Grid (Curated Visual Sections Only) */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .food-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .food-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #eef2f0;
+    }
+
+    .food-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: rgba(17, 24, 39, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2.5px 7px;
+      border-radius: 6px;
+    }
+
+    .food-body {
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .diet-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--veg);
+      border-radius: 3px;
+      margin-right: 5px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .diet-dot::after {
+      content: "";
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--veg);
+    }
+
+    .diet-dot.nonveg {
+      border-color: var(--nonveg);
+    }
+
+    .diet-dot.nonveg::after {
+      background: var(--nonveg);
+    }
+
+    .food-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .food-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 4px;
+    }
+
+    .food-price {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* Fast Text-Only Rows (300+ Items) */
+    .text-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .text-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .text-row:last-child {
+      border-bottom: none;
+    }
+
+    .text-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .text-row-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .text-row-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      padding-left: 18px;
+    }
+
+    .text-row-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-top: 2px;
+      padding-left: 18px;
+    }
+
+    /* Variant Stack (Half/Full or Plain/Butter) */
+    .variant-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .variant-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .variant-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Add / Qty Buttons */
+    .add-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-box button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      width: 26px;
+      height: 27px;
+      cursor: pointer;
+    }
+
+    .qty-box span {
+      font-size: 12.5px;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Floating Bottom Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 656px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(6, 95, 70, 0.35);
+      z-index: 90;
+      cursor: pointer;
+    }
+
+    .cart-bar.visible {
+      display: flex;
+    }
+
+    .cart-summary {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-summary strong {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .cart-cta {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 9px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 680px;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .table-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .table-input-row label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .table-input-row input {
+      width: 80px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin: 12px 0;
+      outline: none;
+    }
+
+    .whatsapp-send-btn {
+      width: 100%;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand-row">
+      <div class="brand-info">
+        <div class="brand-logo" id="brandLogo">HR</div>
+        <div style="min-width:0;">
+          <div class="brand-name" id="brandName">Hotel Redstone</div>
+          <div class="brand-sub">Tap items below • Direct Table Order</div>
+        </div>
+      </div>
+      <div class="table-pill">
+        <span>TABLE</span>
+        <input type="text" id="headerTableInput" placeholder="04" maxlength="5" aria-label="Table Number" />
+      </div>
+    </div>
+
+    <!-- 2 Giant Mode Switchers so customers never feel lost -->
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="dining">🍽️ Dining, Thalis & Chinese</button>
+      <button class="mode-btn" data-mode="cafe">☕ Café, Snacks & Shakes</button>
+    </div>
+
+    <div class="controls-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search all 340+ dishes..." />
+      </div>
+      <button class="veg-toggle" id="vegToggle">🟢 Veg Only</button>
+    </div>
+
+    <nav class="cat-bar" id="catBar"></nav>
+  </header>
+
+  <main class="container">
+    <div class="guide-strip">
+      <div><strong>1. Tap + ADD</strong>Select dishes & portion</div>
+      <div><strong>2. Check Table No.</strong>Written near QR sticker</div>
+      <div><strong>3. Tap Send</strong>Direct WhatsApp order</div>
+    </div>
+    <div id="menuContainer"></div>
+  </main>
+
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-summary">
+      <span id="cartCount">0 Items</span> • <strong id="cartTotal">₹0</strong>
+    </div>
+    <div class="cart-cta">Review & Send Order →</div>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Your Table Order</h3>
+        <button class="close-btn" id="closeModal">✕ Close</button>
+      </div>
+
+      <div class="table-input-row">
+        <label for="modalTableInput">📍 Confirm Table No. (Printed near QR):</label>
+        <input type="text" id="modalTableInput" placeholder="e.g. 04" maxlength="5" />
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <input type="text" class="note-input" id="orderNote" placeholder="Any note for kitchen? (e.g. Less spicy, Jain, extra pav)..." />
+
+      <button class="whatsapp-send-btn" id="sendWhatsappBtn">
+        📲 Send Order on WhatsApp (<span id="modalTotal">₹0</span>)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. INSTANT URL CUSTOMIZATION
+    // Example: ?name=Hotel+Redstone&table=04&whatsapp=9198XXXXXXXX
+    // ==========================================
+    const params = new URLSearchParams(window.location.search);
+    const RESTAURANT_NAME = params.get("name") || "Hotel Redstone";
+    const WHATSAPP_NUMBER = (params.get("whatsapp") || "919999999999").replace(/\D/g, "");
+    const INITIAL_TABLE = params.get("table") || "";
+
+    document.title = `${RESTAURANT_NAME} — Digital Table Menu`;
+    document.getElementById("brandName").textContent = RESTAURANT_NAME;
+    document.getElementById("brandLogo").textContent = RESTAURANT_NAME
+      .split(" ")
+      .slice(0, 2)
+      .map(w => w[0])
+      .join("")
+      .toUpperCase();
+
+    const headerTableInput = document.getElementById("headerTableInput");
+    const modalTableInput = document.getElementById("modalTableInput");
+    if (INITIAL_TABLE) {
+      headerTableInput.value = INITIAL_TABLE;
+      modalTableInput.value = INITIAL_TABLE;
+    }
+    headerTableInput.addEventListener("input", e => (modalTableInput.value = e.target.value));
+    modalTableInput.addEventListener("input", e => (headerTableInput.value = e.target.value));
+
+    // ==========================================
+    // 2. LIGHTWEIGHT LAZY IMAGES (CURATED SECTIONS ONLY)
+    // ==========================================
+    const IMG = {
+      paneer: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=400&q=70",
+      biryani: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=70",
+      butterChicken: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=70",
+      tandoori: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400&q=70",
+      thali: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=70",
+      surmai: "https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=400&q=70",
+      misal: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=400&q=70",
+      dosa: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=70",
+      idli: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=70",
+      poha: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=400&q=70",
+      coffee: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=70",
+      mojito: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=70",
+      shake: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=70",
+      falooda: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=70",
+      waffle: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&q=70",
+      naan: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=400&q=70",
+      roti: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=70"
+    };
+
+    // ==========================================
+    // 3. COMPLETE HOTEL REDSTONE MENU (340 ITEMS)
+    // ==========================================
+    const MENU_DATA = [
+      // --- DINING MODE: VISUAL BESTSELLERS ---
+      {
+        id: "dining_bestsellers",
+        mode: "dining",
+        title: "🔥 Redstone Bestsellers (10)",
+        hasPhotos: true,
+        items: [
+          { id: "db1", name: "Redstone Sp. Chicken Handi (Half)", price: 340, veg: false, tag: "House Special", img: IMG.butterChicken },
+          { id: "db2", name: "Redstone Sp. Veg Thali", price: 230, veg: true, tag: "Complete Meal", img: IMG.thali },
+          { id: "db3", name: "Paneer Tikka Masala", price: 250, veg: true, tag: "Bestseller", img: IMG.paneer },
+          { id: "db4", name: "Chicken Dum Biryani", price: 200, veg: false, tag: "Popular", img: IMG.biryani },
+          { id: "db5", name: "Tandoori Chicken (Half)", price: 270, veg: false, img: IMG.tandoori },
+          { id: "db6", name: "Surmai Fry (3 Pc) Tawa/Rawa", price: 330, veg: false, tag: "Sea Food", img: IMG.surmai },
+          { id: "db7", name: "Redstone Sp. Mutton Thali", price: 390, veg: false, tag: "Must Try", img: IMG.thali },
+          { id: "db8", name: "Paneer Butter Masala", price: 220, veg: true, img: IMG.paneer },
+          { id: "db9", name: "Mutton Dum Biryani", price: 290, veg: false, img: IMG.biryani },
+          { id: "db10", name: "Redstone Sp. Veg", price: 280, veg: true, img: IMG.paneer }
+        ]
+      },
+      // --- DINING MODE: VISUAL ROTI BASKET ---
+      {
+        id: "roti_visual",
+        mode: "dining",
+        title: "🫓 Roti & Naan Highlights",
+        hasPhotos: true,
+        items: [
+          { id: "rv1", name: "Butter Garlic Naan", price: 70, veg: true, tag: "Most Ordered", img: IMG.naan },
+          { id: "rv2", name: "Tandoori Butter Roti", price: 20, veg: true, img: IMG.roti },
+          { id: "rv3", name: "Bhakari (Plain)", price: 20, veg: true, img: IMG.roti },
+          { id: "rv4", name: "Butter Tandoori Naan", price: 45, veg: true, img: IMG.naan },
+          { id: "rv5", name: "Paneer Paratha", price: 80, veg: true, img: IMG.roti },
+          { id: "rv6", name: "Roti Basket (Assorted)", price: 190, veg: true, img: IMG.naan }
+        ]
+      },
+      // --- DINING MODE: FAST TEXT SECTIONS ---
+      {
+        id: "thalis",
+        mode: "dining",
+        title: "🍽️ Redstone Special Thalis",
+        items: [
+          { id: "th1", name: "Redstone Sp. Veg Thali", price: 230, veg: true, desc: "Includes: 1 Gravy Bhaji, 1 Sukhi Bhaji, 1 Wati Steam Rice, 1 Wati Dal, Papad, 2 Roti, 1 Bhakari, 1 Sweet" },
+          { id: "th2", name: "Chicken Thali", price: 220, veg: false, desc: "Includes: Chicken Curry, 2 Roti & 1 Bhakari, 1 Wati Plain Rice" },
+          { id: "th3", name: "Redstone Sp. Chicken Thali", price: 340, veg: false, desc: "Includes: Chicken Curry, Kheema Wati, Boiled Egg, Fry Chicken, Pulav/Biryani, 2 Roti or 1 Bhakari, Papad" },
+          { id: "th4", name: "Mutton Thali", price: 220, veg: false, desc: "Includes: Mutton Curry, 2 Roti or 1 Bhakari, 1 Wati Plain Rice" },
+          { id: "th5", name: "Redstone Sp. Mutton Thali", price: 390, veg: false, desc: "Includes: Mutton Curry, Chi. Kheema Wati/Egg Curry, Pulav/Biryani, Fry Mutton, 2 Roti or 1 Bhakari, Papad" }
+        ]
+      },
+      {
+        id: "veg_starter",
+        mode: "dining",
+        title: "🥗 Indian Veg Starter",
+        items: [
+          { id: "vs1", name: "Green Salad", price: 50, veg: true },
+          { id: "vs2", name: "Roasted Udid Papad", price: 15, veg: true },
+          { id: "vs3", name: "Udid Papad Fry", price: 19, veg: true },
+          { id: "vs4", name: "Roasted Nagli Papad", price: 15, veg: true },
+          { id: "vs5", name: "Masala Papad", price: 35, veg: true },
+          { id: "vs6", name: "Chana Garlic Koliwada", price: 140, veg: true },
+          { id: "vs7", name: "Veg Hara Bhara Kebab", price: 180, veg: true },
+          { id: "vs8", name: "Paneer Malai Tikka", price: 220, veg: true },
+          { id: "vs9", name: "Paneer Banjara Tikka", price: 220, veg: true },
+          { id: "vs10", name: "Paneer Pahadi Tikka", price: 230, veg: true },
+          { id: "vs11", name: "Paneer Makhamali", price: 240, veg: true },
+          { id: "vs12", name: "Paneer Tikka", price: 220, veg: true }
+        ]
+      },
+      {
+        id: "nonveg_starter",
+        mode: "dining",
+        title: "🍗 Indian Non-Veg Starter",
+        items: [
+          { id: "nvs1", name: "Tandoori Chicken", veg: false, variants: [{ label: "Half", price: 270 }, { label: "Full", price: 500 }] },
+          { id: "nvs2", name: "Chicken Tikka", price: 240, veg: false },
+          { id: "nvs3", name: "Pahadi Chicken Tikka", price: 250, veg: false },
+          { id: "nvs4", name: "Chicken Banjara Tikka", price: 250, veg: false },
+          { id: "nvs5", name: "Chicken Roll Tikka", price: 280, veg: false },
+          { id: "nvs6", name: "Chicken Malai Tikka", price: 270, veg: false },
+          { id: "nvs7", name: "Chicken Tangdi Kebab", price: 260, veg: false },
+          { id: "nvs8", name: "Tandoori Chicken Lollipop", price: 260, veg: false },
+          { id: "nvs9", name: "Chicken Sukka", price: 180, veg: false },
+          { id: "nvs10", name: "Mutton Sukka", price: 270, veg: false }
+        ]
+      },
+      {
+        id: "seafood",
+        mode: "dining",
+        title: "🐟 Sea Food",
+        items: [
+          { id: "sf1", name: "Surmai Fry (3 Pc) Tawa/Rawa", price: 330, veg: false },
+          { id: "sf2", name: "Pomplet (1 Pc) Tawa/Rawa", price: 330, veg: false },
+          { id: "sf3", name: "Bangda Fry (2 Pc)", price: 300, veg: false },
+          { id: "sf4", name: "Tandoori Pomplet (1 Pc)", price: 300, veg: false },
+          { id: "sf5", name: "Prawns Koliwada / Tawa (8 Pc)", price: 300, veg: false },
+          { id: "sf6", name: "Fish Tikka", price: 350, veg: false }
+        ]
+      },
+      {
+        id: "main_veg",
+        mode: "dining",
+        title: "🍛 Main Course (Veg)",
+        items: [
+          { id: "mv1", name: "Dal Fry", price: 120, veg: true },
+          { id: "mv2", name: "Dal Tadka", price: 130, veg: true },
+          { id: "mv3", name: "Baingan Curry", price: 120, veg: true },
+          { id: "mv4", name: "Pithale", price: 110, veg: true },
+          { id: "mv5", name: "Mix Veg", price: 150, veg: true },
+          { id: "mv6", name: "Veg Kolhapuri", price: 160, veg: true },
+          { id: "mv7", name: "Veg Maratha", price: 180, veg: true },
+          { id: "mv8", name: "Veg Angara", price: 220, veg: true },
+          { id: "mv9", name: "Veg Toofani", price: 200, veg: true },
+          { id: "mv10", name: "Veg Hyderabadi", price: 200, veg: true },
+          { id: "mv11", name: "Veg Kofta", price: 200, veg: true },
+          { id: "mv12", name: "Veg Patiala", price: 230, veg: true },
+          { id: "mv13", name: "Veg Tiranga", price: 400, veg: true },
+          { id: "mv14", name: "Paneer Masala", price: 200, veg: true },
+          { id: "mv15", name: "Paneer Butter Masala", price: 220, veg: true },
+          { id: "mv16", name: "Paneer Lacchedar", price: 240, veg: true },
+          { id: "mv17", name: "Paneer Kohinoor", price: 260, veg: true },
+          { id: "mv18", name: "Paneer Handi", price: 340, veg: true },
+          { id: "mv19", name: "Paneer Lababdar", price: 250, veg: true },
+          { id: "mv20", name: "Kaju Paneer Masala", price: 240, veg: true },
+          { id: "mv21", name: "Paneer Angara", price: 260, veg: true },
+          { id: "mv22", name: "Palak Paneer Masala", price: 220, veg: true },
+          { id: "mv23", name: "Shahi Paneer", price: 240, veg: true },
+          { id: "mv24", name: "Paneer Tikka Masala", price: 250, veg: true },
+          { id: "mv25", name: "Kaju Curry", price: 240, veg: true },
+          { id: "mv26", name: "Kaju Masala", price: 230, veg: true },
+          { id: "mv27", name: "Sham Savera", price: 280, veg: true },
+          { id: "mv28", name: "Chana Masala", price: 140, veg: true },
+          { id: "mv29", name: "Shev Bhaji Kala Masala", price: 130, veg: true },
+          { id: "mv30", name: "Shev Bhaji Lal Masala", price: 120, veg: true },
+          { id: "mv31", name: "Dudh Shev Bhaji", price: 160, veg: true },
+          { id: "mv32", name: "Redstone Sp. Veg", price: 280, veg: true }
+        ]
+      },
+      {
+        id: "main_nonveg",
+        mode: "dining",
+        title: "🍖 Main Course (Chicken, Mutton, Fish & Egg)",
+        items: [
+          { id: "mn1", name: "Sp. Chicken Murg Musallam", veg: false, variants: [{ label: "Half", price: 400 }, { label: "Full", price: 700 }] },
+          { id: "mn2", name: "Chicken Bhuna", price: 240, veg: false },
+          { id: "mn3", name: "Butter Chicken", veg: false, variants: [{ label: "Half", price: 370 }, { label: "Full", price: 670 }] },
+          { id: "mn4", name: "Chicken Masala", price: 220, veg: false },
+          { id: "mn5", name: "Redstone Sp. Chicken Handi", veg: false, variants: [{ label: "Half", price: 340 }, { label: "Full", price: 560 }] },
+          { id: "mn6", name: "Chicken Kadhai", price: 270, veg: false },
+          { id: "mn7", name: "Chicken Leg Masala", price: 270, veg: false },
+          { id: "mn8", name: "Chicken Kolhapuri", price: 260, veg: false },
+          { id: "mn9", name: "Chicken Tikka Masala", price: 270, veg: false },
+          { id: "mn10", name: "Chicken Maratha", veg: false, variants: [{ label: "Half", price: 340 }, { label: "Full", price: 560 }] },
+          { id: "mn11", name: "Chicken Kheema Masala", price: 220, veg: false },
+          { id: "mn12", name: "Chicken Hyderabadi", price: 270, veg: false },
+          { id: "mn13", name: "Chicken Angara", price: 270, veg: false },
+          { id: "mn14", name: "Mutton Masala", price: 300, veg: false },
+          { id: "mn15", name: "Redstone Sp. Mutton Handi", veg: false, variants: [{ label: "Half", price: 430 }, { label: "Full", price: 760 }] },
+          { id: "mn16", name: "Kadhai Mutton", price: 310, veg: false },
+          { id: "mn17", name: "Mutton Bhuna", price: 280, veg: false },
+          { id: "mn18", name: "Mutton Maratha", veg: false, variants: [{ label: "Half", price: 450 }, { label: "Full", price: 780 }] },
+          { id: "mn19", name: "Mutton Hyderabadi", price: 320, veg: false },
+          { id: "mn20", name: "Non-Veg Rassa Vati", price: 50, veg: false },
+          { id: "mn21", name: "Fish Curry", price: 250, veg: false },
+          { id: "mn22", name: "Fish Masala", price: 270, veg: false },
+          { id: "mn23", name: "Sp. Egg Curry", price: 120, veg: false },
+          { id: "mn24", name: "Egg Masala", price: 130, veg: false }
+        ]
+      },
+      {
+        id: "roti_full",
+        mode: "dining",
+        title: "🫓 Full Roti Basket (Plain / Butter)",
+        items: [
+          { id: "rb1", name: "Bhakari", price: 20, veg: true },
+          { id: "rb2", name: "Tandoori Roti", veg: true, variants: [{ label: "Plain", price: 15 }, { label: "Butter", price: 20 }] },
+          { id: "rb3", name: "Tandoori Naan", veg: true, variants: [{ label: "Plain", price: 40 }, { label: "Butter", price: 45 }] },
+          { id: "rb4", name: "Lachha Paratha", veg: true, variants: [{ label: "Plain", price: 35 }, { label: "Butter", price: 40 }] },
+          { id: "rb5", name: "Mirchi Roti (Butter)", price: 25, veg: true },
+          { id: "rb6", name: "Roti Basket", price: 190, veg: true },
+          { id: "rb7", name: "Tandoori Kulcha", veg: true, variants: [{ label: "Plain", price: 40 }, { label: "Butter", price: 45 }] },
+          { id: "rb8", name: "Methi Naan (Butter)", price: 50, veg: true },
+          { id: "rb9", name: "Garlic Naan / Cheese Butter", veg: true, variants: [{ label: "Plain", price: 60 }, { label: "Butter", price: 70 }] },
+          { id: "rb10", name: "Kastoori Naan (Butter)", price: 50, veg: true },
+          { id: "rb11", name: "Aloo Paratha (Butter)", price: 60, veg: true },
+          { id: "rb12", name: "Mix Paratha (Butter)", price: 70, veg: true },
+          { id: "rb13", name: "Paneer Paratha (Butter)", price: 80, veg: true },
+          { id: "rb14", name: "Gobi Paratha (Butter)", price: 60, veg: true }
+        ]
+      },
+      {
+        id: "rice_biryani",
+        mode: "dining",
+        title: "🍚 Rice & Biryani",
+        items: [
+          { id: "ri1", name: "Jeera Rice", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+          { id: "ri2", name: "Masala Rice", price: 140, veg: true },
+          { id: "ri3", name: "Steam Rice", veg: true, variants: [{ label: "Half", price: 50 }, { label: "Full", price: 100 }] },
+          { id: "ri4", name: "Curd Rice", price: 100, veg: true },
+          { id: "ri5", name: "Dal Khichadi", price: 140, veg: true },
+          { id: "ri6", name: "Paneer Biryani", price: 200, veg: true },
+          { id: "ri7", name: "Redstone Sp. Veg Biryani", price: 170, veg: true },
+          { id: "ri8", name: "Egg Biryani", price: 150, veg: false },
+          { id: "ri9", name: "Chicken Dum Biryani", price: 200, veg: false },
+          { id: "ri10", name: "Chicken Biryani", price: 180, veg: false },
+          { id: "ri11", name: "Chicken Hyderabadi Biryani", price: 240, veg: false },
+          { id: "ri12", name: "Redstone Sp. Chicken Biryani", price: 320, veg: false },
+          { id: "ri13", name: "Chicken Tikka Biryani", price: 200, veg: false },
+          { id: "ri14", name: "Mutton Dum Biryani", price: 290, veg: false }
+        ]
+      },
+      {
+        id: "chinese_all",
+        mode: "dining",
+        title: "🥡 Chinese Soups, Starters, Noodles & Rice",
+        items: [
+          { id: "ch1", name: "Veg Manchow Soup", price: 60, veg: true },
+          { id: "ch2", name: "Veg Schezwan Soup", price: 70, veg: true },
+          { id: "ch3", name: "Veg Hot & Sour Soup", price: 70, veg: true },
+          { id: "ch4", name: "Veg Noodles Soup", price: 80, veg: true },
+          { id: "ch5", name: "Tomato Soup", price: 80, veg: true },
+          { id: "ch6", name: "Veg Manchurian Soup", price: 80, veg: true },
+          { id: "ch7", name: "Chicken Manchow Soup", price: 70, veg: false },
+          { id: "ch8", name: "Chicken Schezwan Soup", price: 80, veg: false },
+          { id: "ch9", name: "Chicken Hot & Sour Soup", price: 70, veg: false },
+          { id: "ch10", name: "Chicken Lung Fung Soup", price: 80, veg: false },
+          { id: "ch11", name: "Chicken Clear Soup", price: 70, veg: false },
+          { id: "ch12", name: "Manchurian Dry", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+          { id: "ch13", name: "Manchurian Gravy", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch14", name: "Soyabean Chilli Dry", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+          { id: "ch15", name: "Soyabean Chilli Gravy", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch16", name: "Veg 65 Dry", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+          { id: "ch17", name: "Veg 65 Gravy", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch18", name: "Paneer Chilli Dry", veg: true, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch19", name: "Paneer Chilli Gravy", veg: true, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 160 }] },
+          { id: "ch20", name: "Paneer 65 Dry", veg: true, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 160 }] },
+          { id: "ch21", name: "Paneer 65 Gravy", veg: true, variants: [{ label: "Half", price: 120 }, { label: "Full", price: 170 }] },
+          { id: "ch22", name: "Veg Garlic Dry", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 90 }] },
+          { id: "ch23", name: "Veg Garlic Gravy", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 100 }] },
+          { id: "ch24", name: "Chicken Chilli Dry", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 150 }] },
+          { id: "ch25", name: "Chicken Chilli Gravy", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+          { id: "ch26", name: "Chicken Manchurian Dry", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 150 }] },
+          { id: "ch27", name: "Chicken Manchurian Gravy", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+          { id: "ch28", name: "Chicken 65 Dry", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 160 }] },
+          { id: "ch29", name: "Chicken 65 Gravy", veg: false, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 170 }] },
+          { id: "ch30", name: "Chicken Garlic Dry", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 150 }] },
+          { id: "ch31", name: "Chicken Garlic Gravy", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 160 }] },
+          { id: "ch32", name: "Chicken Hongkong Dry", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 160 }] },
+          { id: "ch33", name: "Chicken Hongkong Gravy", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 170 }] },
+          { id: "ch34", name: "Chicken Lollipop Fry", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 170 }] },
+          { id: "ch35", name: "Chicken Lollipop Masala", veg: false, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 180 }] },
+          { id: "ch36", name: "Veg Hakka Noodles", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+          { id: "ch37", name: "Veg Schezwan Noodles", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch38", name: "Veg Manchurian Noodles", veg: true, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 130 }] },
+          { id: "ch39", name: "Veg Triple Schezwan Noodles", veg: true, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 160 }] },
+          { id: "ch40", name: "Veg Mushroom Noodles", veg: true, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 140 }] },
+          { id: "ch41", name: "Veg Singapore Noodles", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch42", name: "Paneer Hakka Noodles", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 150 }] },
+          { id: "ch43", name: "Veg Hongkong Noodles", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch44", name: "Chicken Hakka Noodles", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 140 }] },
+          { id: "ch45", name: "Chicken Schezwan Noodles", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch46", name: "Chicken Triple Noodles", veg: false, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 170 }] },
+          { id: "ch47", name: "Chicken Singapore Noodles", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch48", name: "Chicken Hongkong Noodles", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch49", name: "Veg Fried Rice", veg: true, variants: [{ label: "Half", price: 80 }, { label: "Full", price: 120 }] },
+          { id: "ch50", name: "Veg Schezwan Rice", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch51", name: "Veg Manchurian Rice", veg: true, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 140 }] },
+          { id: "ch52", name: "Veg Triple Schezwan Rice", veg: true, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 160 }] },
+          { id: "ch53", name: "Veg Mushroom Rice", veg: true, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 140 }] },
+          { id: "ch54", name: "Veg Singapuri Rice", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch55", name: "Paneer Fried Rice", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 150 }] },
+          { id: "ch56", name: "Noodles Rice", veg: true, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch57", name: "Veg Hongkong Rice", veg: true, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 130 }] },
+          { id: "ch58", name: "Chicken Fried Rice", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 140 }] },
+          { id: "ch59", name: "Chicken Schezwan Rice", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch60", name: "Chicken Triple Schezwan Rice", veg: false, variants: [{ label: "Half", price: 110 }, { label: "Full", price: 170 }] },
+          { id: "ch61", name: "Chicken Hongkong Rice", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch62", name: "Chicken Singapore Rice", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch63", name: "Chicken Rice with Noodles", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 140 }] },
+          { id: "ch64", name: "Chicken Manchurian Rice", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 150 }] },
+          { id: "ch65", name: "Egg Fried Rice", veg: false, variants: [{ label: "Half", price: 90 }, { label: "Full", price: 130 }] },
+          { id: "ch66", name: "Egg Schezwan Rice", veg: false, variants: [{ label: "Half", price: 100 }, { label: "Full", price: 140 }] }
+        ]
+      },
+
+      // --- CAFE MODE: VISUAL BREAKFAST (10) ---
+      {
+        id: "cafe_breakfast",
+        mode: "cafe",
+        title: "☀️ Breakfast Specials (10)",
+        hasPhotos: true,
+        items: [
+          { id: "bf1", name: "Misal Pav", price: 75, veg: true, tag: "Nashik Hit", img: IMG.misal },
+          { id: "bf2", name: "Masala Dosa", price: 55, veg: true, img: IMG.dosa },
+          { id: "bf3", name: "Cheese Masala Dosa", price: 75, veg: true, tag: "Bestseller", img: IMG.dosa },
+          { id: "bf4", name: "Idli (2 Pc)", price: 25, veg: true, img: IMG.idli },
+          { id: "bf5", name: "Mendu Vada (2 Pc)", price: 25, veg: true, img: IMG.idli },
+          { id: "bf6", name: "Poha", price: 35, veg: true, img: IMG.poha },
+          { id: "bf7", name: "Plain Dosa", price: 35, veg: true, img: IMG.dosa },
+          { id: "bf8", name: "Onion Uttapa", price: 45, veg: true, img: IMG.dosa },
+          { id: "bf9", name: "Tomato Uttapa", price: 45, veg: true, img: IMG.dosa },
+          { id: "bf10", name: "Mix Uttapa", price: 50, veg: true, img: IMG.dosa }
+        ]
+      },
+      // --- CAFE MODE: VISUAL DRINKS & DESSERTS (10) ---
+      {
+        id: "cafe_drinks",
+        mode: "cafe",
+        title: "🥤 Drinks, Shakes & Desserts (10)",
+        hasPhotos: true,
+        items: [
+          { id: "cd1", name: "Cold Coffee", price: 60, veg: true, tag: "Most Ordered", img: IMG.coffee },
+          { id: "cd2", name: "Cold Coffee with Ice-Cream", price: 69, veg: true, img: IMG.coffee },
+          { id: "cd3", name: "Mint Mojito", price: 69, veg: true, img: IMG.mojito },
+          { id: "cd4", name: "Redstone Special Falooda", price: 59, veg: true, tag: "House Special", img: IMG.falooda },
+          { id: "cd5", name: "Oreo Thick Shake", price: 119, veg: true, img: IMG.shake },
+          { id: "cd6", name: "Redstone Spl. Waffle", price: 109, veg: true, tag: "Dessert", img: IMG.waffle },
+          { id: "cd7", name: "Chocolate Thick Shake", price: 99, veg: true, img: IMG.shake },
+          { id: "cd8", name: "Dry Fruit Falooda", price: 79, veg: true, img: IMG.falooda },
+          { id: "cd9", name: "Chocolate Waffle with Ice Cream", price: 79, veg: true, img: IMG.waffle },
+          { id: "cd10", name: "Blue Sky Mojito", price: 69, veg: true, img: IMG.mojito }
+        ]
+      },
+      // --- CAFE MODE: FAST TEXT SECTIONS ---
+      {
+        id: "snacks_bites",
+        mode: "cafe",
+        title: "🍟 Fries, Maggie & Bites",
+        items: [
+          { id: "sb1", name: "French Fries Plain", price: 79, veg: true },
+          { id: "sb2", name: "Masala Fries", price: 89, veg: true },
+          { id: "sb3", name: "Peri Peri Fries", price: 89, veg: true },
+          { id: "sb4", name: "Cheesy Fries", price: 109, veg: true },
+          { id: "sb5", name: "Masala Maggie", price: 49, veg: true },
+          { id: "sb6", name: "Butter Masala Maggie", price: 59, veg: true },
+          { id: "sb7", name: "Cheese Maggie", price: 59, veg: true },
+          { id: "sb8", name: "Vegetable Maggie", price: 69, veg: true },
+          { id: "sb9", name: "Egg Maggie", price: 79, veg: false },
+          { id: "sb10", name: "Schezwan Maggie", price: 79, veg: true },
+          { id: "sb11", name: "Garlic Bread", price: 90, veg: true },
+          { id: "sb12", name: "Cheese Garlic Bread", price: 120, veg: true },
+          { id: "sb13", name: "Cheese Chilli Toast", price: 120, veg: true },
+          { id: "sb14", name: "Bruschetta", price: 140, veg: true },
+          { id: "sb15", name: "Mexican Toast", price: 150, veg: true },
+          { id: "sb16", name: "Cheese Corn Ball", price: 99, veg: true }
+        ]
+      },
+      {
+        id: "burgers_momos_rolls",
+        mode: "cafe",
+        title: "🍔 Burgers, Momos & Rolls",
+        items: [
+          { id: "bm1", name: "Aloo Tikki Burger", price: 59, veg: true },
+          { id: "bm2", name: "Veg Patty Burger", price: 69, veg: true },
+          { id: "bm3", name: "Paneer Burger", price: 89, veg: true },
+          { id: "bm4", name: "Paneer Cheese Burger", price: 109, veg: true },
+          { id: "bm5", name: "Chicken Burger", price: 109, veg: false },
+          { id: "bm6", name: "Chicken Cheese Burger", price: 109, veg: false },
+          { id: "bm7", name: "Veg Steam Momos", price: 85, veg: true },
+          { id: "bm8", name: "Veg Fry Momos", price: 90, veg: true },
+          { id: "bm9", name: "Veg Tandoori Momos", price: 120, veg: true },
+          { id: "bm10", name: "Paneer Steam Momos", price: 95, veg: true },
+          { id: "bm11", name: "Paneer Fry Momos", price: 100, veg: true },
+          { id: "bm12", name: "Paneer Tandoori Momos", price: 130, veg: true },
+          { id: "bm13", name: "Chicken Steam Momos", price: 109, veg: false },
+          { id: "bm14", name: "Chicken Fry Momos", price: 120, veg: false },
+          { id: "bm15", name: "Chicken Tandoori Momos", price: 130, veg: false },
+          { id: "bm16", name: "Aloo Roll", price: 29, veg: true },
+          { id: "bm17", name: "Manchurian Roll", price: 49, veg: true },
+          { id: "bm18", name: "Aloo Mutter Roll", price: 39, veg: true },
+          { id: "bm19", name: "Cheese Roll", price: 59, veg: true },
+          { id: "bm20", name: "Paneer Roll", price: 59, veg: true },
+          { id: "bm21", name: "Mix Veg Roll", price: 49, veg: true },
+          { id: "bm22", name: "Mutter Paneer Roll", price: 59, veg: true },
+          { id: "bm23", name: "Egg Roll", price: 39, veg: false },
+          { id: "bm24", name: "Double Egg Roll", price: 49, veg: false },
+          { id: "bm25", name: "Egg Masala Roll", price: 49, veg: false },
+          { id: "bm26", name: "Chicken Roll", price: 59, veg: false },
+          { id: "bm27", name: "Egg Paneer Roll", price: 69, veg: false },
+          { id: "bm28", name: "Chicken Kolhapuri Roll", price: 69, veg: false },
+          { id: "bm29", name: "Egg Chicken Roll", price: 79, veg: false },
+          { id: "bm30", name: "Double Egg Chicken Roll", price: 89, veg: false },
+          { id: "bm31", name: "Extra Cheese Add-on", price: 20, veg: true }
+        ]
+      },
+      {
+        id: "sandwich_pavbhaji_chaat",
+        mode: "cafe",
+        title: "🥪 Sandwiches, Pav Bhaji & Chaat",
+        items: [
+          { id: "sp1", name: "Veg Sandwich", price: 39, veg: true },
+          { id: "sp2", name: "Veg Cheese Sandwich", price: 49, veg: true },
+          { id: "sp3", name: "Veg Grill Sandwich", price: 59, veg: true },
+          { id: "sp4", name: "Chocolate Sandwich", price: 49, veg: true },
+          { id: "sp5", name: "Cheese Grill Sandwich", price: 69, veg: true },
+          { id: "sp6", name: "Egg Sandwich", price: 79, veg: false },
+          { id: "sp7", name: "Paneer Sandwich", price: 99, veg: true },
+          { id: "sp8", name: "Chicken Sandwich", price: 99, veg: false },
+          { id: "sp9", name: "Club Sandwich", price: 139, veg: true },
+          { id: "sp10", name: "Butter Pav Bhaji", price: 69, veg: true },
+          { id: "sp11", name: "Tawa Pulav", veg: true, variants: [{ label: "Half", price: 69 }, { label: "Full", price: 99 }] },
+          { id: "sp12", name: "Khada Pav Bhaji", price: 79, veg: true },
+          { id: "sp13", name: "Jain Pav Bhaji", price: 79, veg: true },
+          { id: "sp14", name: "Kolhapuri Pav Bhaji", price: 79, veg: true },
+          { id: "sp15", name: "Kolhapuri Pulav", veg: true, variants: [{ label: "Half", price: 79 }, { label: "Full", price: 109 }] },
+          { id: "sp16", name: "Paneer Pav Bhaji", price: 99, veg: true },
+          { id: "sp17", name: "Cheese Pav Bhaji", price: 99, veg: true },
+          { id: "sp18", name: "Extra Pav", price: 5, veg: true },
+          { id: "sp19", name: "Masala Pav", price: 19, veg: true },
+          { id: "sp20", name: "Panipuri", price: 25, veg: true },
+          { id: "sp21", name: "Dabeli", price: 29, veg: true },
+          { id: "sp22", name: "Cheese Dabeli", price: 39, veg: true },
+          { id: "sp23", name: "Shevpuri", price: 29, veg: true },
+          { id: "sp24", name: "Dahipuri", price: 35, veg: true },
+          { id: "sp25", name: "Masala Puri", price: 25, veg: true },
+          { id: "sp26", name: "Ragda Patties", price: 35, veg: true },
+          { id: "sp27", name: "Bhel", price: 35, veg: true },
+          { id: "sp28", name: "Tokri Chaat", price: 45, veg: true },
+          { id: "sp29", name: "Papdi Chaat", price: 45, veg: true },
+          { id: "sp30", name: "Shev Papdi", price: 45, veg: true },
+          { id: "sp31", name: "Samosa Chaat", price: 35, veg: true },
+          { id: "sp32", name: "Kadhi Samosa", price: 25, veg: true },
+          { id: "sp33", name: "Sadha Samosa", price: 18, veg: true },
+          { id: "sp34", name: "Kadhi Bhel", price: 30, veg: true }
+        ]
+      },
+      {
+        id: "pizza_pasta_egg",
+        mode: "cafe",
+        title: "🍕 Pizzas, Pasta, Tacos & Egg Specials",
+        items: [
+          { id: "pp1", name: "Creamy Basil Pasta", price: 139, veg: true },
+          { id: "pp2", name: "Spaghetti Al Pesto", price: 139, veg: true },
+          { id: "pp3", name: "Red Sauce Pasta", price: 99, veg: true },
+          { id: "pp4", name: "White Sauce Pasta", price: 119, veg: true },
+          { id: "pp5", name: "Redstone Sp. Pasta", price: 149, veg: true },
+          { id: "pp6", name: "Chicken Basil Pasta", price: 159, veg: false },
+          { id: "pp7", name: "Tacos", price: 139, veg: true },
+          { id: "pp8", name: "Beans Cheese Nachos", price: 109, veg: true },
+          { id: "pp9", name: "Crunchy Jalapeno Nachos", price: 109, veg: true },
+          { id: "pp10", name: "Margherita Pizza", price: 99, veg: true },
+          { id: "pp11", name: "Golden Corn Pizza", price: 99, veg: true },
+          { id: "pp12", name: "Onion Blossom Pizza", price: 109, veg: true },
+          { id: "pp13", name: "Tomato Pizza", price: 109, veg: true },
+          { id: "pp14", name: "Paneer Pizza", price: 129, veg: true },
+          { id: "pp15", name: "Schezwan Pizza", price: 129, veg: true },
+          { id: "pp16", name: "Four Cheese Pizza", price: 149, veg: true },
+          { id: "pp17", name: "Barbeque Pizza", price: 149, veg: true },
+          { id: "pp18", name: "Redstone Sp. Pizza", price: 169, veg: true },
+          { id: "pp19", name: "Tandoori Paneer Pizza", price: 179, veg: true },
+          { id: "pp20", name: "Chicken Basil Pizza", price: 159, veg: false },
+          { id: "pp21", name: "Double Omelette", price: 49, veg: false },
+          { id: "pp22", name: "Double Egg Bhurji", price: 59, veg: false }
+        ]
+      },
+      {
+        id: "beverages_desserts_all",
+        mode: "cafe",
+        title: "🍨 All Beverages, Shakes, Falooda, Waffles & Softy",
+        items: [
+          { id: "bd1", name: "Cold Coffee with Crush", price: 69, veg: true },
+          { id: "bd2", name: "Lemon Ice Tea", price: 59, veg: true },
+          { id: "bd3", name: "Tea", price: 10, veg: true },
+          { id: "bd4", name: "Black Tea / Lemon Tea", price: 15, veg: true },
+          { id: "bd5", name: "Hot Milk", price: 15, veg: true },
+          { id: "bd6", name: "Black Coffee", price: 20, veg: true },
+          { id: "bd7", name: "Hot Coffee", price: 20, veg: true },
+          { id: "bd8", name: "Mineral Water 500 ml", price: 10, veg: true },
+          { id: "bd9", name: "Mineral Water 1000 ml", price: 20, veg: true },
+          { id: "bd10", name: "Plain Chaas", price: 25, veg: true },
+          { id: "bd11", name: "Masala Chaas", price: 30, veg: true },
+          { id: "bd12", name: "Plain Lassi", price: 35, veg: true },
+          { id: "bd13", name: "Kaju Lassi", price: 45, veg: true },
+          { id: "bd14", name: "Mango Lassi", price: 40, veg: true },
+          { id: "bd15", name: "Pineapple Lassi", price: 40, veg: true },
+          { id: "bd16", name: "Plain Lassi + Ice-Cream", price: 50, veg: true },
+          { id: "bd17", name: "Rose Lassi", price: 40, veg: true },
+          { id: "bd18", name: "Sp. Mix Lassi", price: 79, veg: true },
+          { id: "bd19", name: "Mango Milkshake", price: 59, veg: true },
+          { id: "bd20", name: "Pineapple Milkshake", price: 59, veg: true },
+          { id: "bd21", name: "Kaju Milkshake", price: 69, veg: true },
+          { id: "bd22", name: "Strawberry Milkshake", price: 69, veg: true },
+          { id: "bd23", name: "Chocolate Milkshake", price: 79, veg: true },
+          { id: "bd24", name: "Oreo Milkshake", price: 79, veg: true },
+          { id: "bd25", name: "Kitkat Milkshake", price: 79, veg: true },
+          { id: "bd26", name: "Cadbury Milkshake", price: 79, veg: true },
+          { id: "bd27", name: "Rose Falooda", price: 59, veg: true },
+          { id: "bd28", name: "Butterscotch Falooda", price: 59, veg: true },
+          { id: "bd29", name: "Strawberry Falooda", price: 59, veg: true },
+          { id: "bd30", name: "Pineapple Falooda", price: 59, veg: true },
+          { id: "bd31", name: "Chocolate Falooda", price: 59, veg: true },
+          { id: "bd32", name: "Mango Falooda", price: 59, veg: true },
+          { id: "bd33", name: "Vanilla Thick Shake", price: 99, veg: true },
+          { id: "bd34", name: "Strawberry Thick Shake", price: 109, veg: true },
+          { id: "bd35", name: "Pineapple Thick Shake", price: 109, veg: true },
+          { id: "bd36", name: "Brownie Thick Shake", price: 119, veg: true },
+          { id: "bd37", name: "Kitkat Thick Shake", price: 119, veg: true },
+          { id: "bd38", name: "Vanilla Waffle", price: 59, veg: true },
+          { id: "bd39", name: "Chocolate Waffle", price: 59, veg: true },
+          { id: "bd40", name: "Vanilla Waffle with Ice Cream", price: 79, veg: true },
+          { id: "bd41", name: "Softy Cone — Plain Vanilla", price: 25, veg: true },
+          { id: "bd42", name: "Softy Cone — Plain Chocolate", price: 25, veg: true },
+          { id: "bd43", name: "Mix Icecream Cone (Choco & Vanilla)", price: 35, veg: true },
+          { id: "bd44", name: "Softy with Rainbow Sprinkler", price: 35, veg: true },
+          { id: "bd45", name: "Softy with Choco Chips", price: 39, veg: true },
+          { id: "bd46", name: "Softy with Oreo Crush", price: 39, veg: true },
+          { id: "bd47", name: "Softy with Kit Kat", price: 39, veg: true },
+          { id: "bd48", name: "Softy with Tutti Frutti", price: 35, veg: true }
+        ]
+      }
+    ];
+
+    // Build fast O(1) SKU lookup map (supports single items & Half/Full variants)
+    const SKU_MAP = {};
+    MENU_DATA.forEach(sec => {
+      sec.items.forEach(item => {
+        if (item.variants) {
+          item.variants.forEach(v => {
+            const sku = `${item.id}_${v.label}`;
+            SKU_MAP[sku] = { sku, name: `${item.name} (${v.label})`, price: v.price };
+          });
+        } else {
+          SKU_MAP[item.id] = { sku: item.id, name: item.name, price: item.price };
+        }
+      });
+    });
+
+    // ==========================================
+    // 4. STATE & ZERO-LAG RENDER ENGINE
+    // ==========================================
+    let activeMode = "dining";
+    let activeCat = "all";
+    let vegOnly = false;
+    let searchQuery = "";
+    const cart = {}; // { sku: qty }
+
+    const catBar = document.getElementById("catBar");
+    const menuContainer = document.getElementById("menuContainer");
+
+    function renderCategoryPills() {
+      const modeSections = MENU_DATA.filter(s => s.mode === activeMode);
+      const pills = [{ id: "all", title: "All" }, ...modeSections];
+      catBar.innerHTML = pills
+        .map(c => `<button class="cat-btn ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">${c.title.split(" (")[0]}</button>`)
+        .join("");
+    }
+
+    function controlHTML(sku) {
+      const qty = cart[sku] || 0;
+      if (qty === 0) {
+        return `<button class="add-btn" data-action="add" data-sku="${sku}">+ ADD</button>`;
+      }
+      return `
+        <div class="qty-box">
+          <button data-action="dec" data-sku="${sku}">−</button>
+          <span>${qty}</span>
+          <button data-action="inc" data-sku="${sku}">+</button>
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const q = searchQuery.trim().toLowerCase();
+      // When searching, search across BOTH Dining and Cafe so customers always find their dish
+      const sectionsToScan = q ? MENU_DATA : MENU_DATA.filter(s => s.mode === activeMode);
+      let html = "";
+      let totalMatched = 0;
+
+      sectionsToScan.forEach(sec => {
+        if (!q && activeCat !== "all" && activeCat !== sec.id) return;
+
+        const filtered = sec.items.filter(item => {
+          if (vegOnly && !item.veg) return false;
+          if (q && !item.name.toLowerCase().includes(q) && !(item.desc && item.desc.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) return;
+        totalMatched += filtered.length;
+
+        html += `
+          <section>
+            <div class="section-header">
+              <h2 class="section-title">${sec.title}</h2>
+              <span class="section-count">${filtered.length} items</span>
+            </div>
+        `;
+
+        if (sec.hasPhotos) {
+          html += `<div class="photo-grid">`;
+          html += filtered
+            .map(
+              item => `
+              <div class="food-card">
+                <div class="food-img-wrap">
+                  ${item.tag ? `<span class="badge-tag">${item.tag}</span>` : ""}
+                  <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" />
+                </div>
+                <div class="food-body">
+                  <div class="food-title">
+                    <span class="diet-dot ${item.veg ? "" : "nonveg"}"></span>
+                    <span>${item.name}</span>
+                  </div>
+                  <div class="food-footer">
+                    <span class="food-price">₹${item.price}</span>
+                    <div data-slot="${item.id}">${controlHTML(item.id)}</div>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+          html += `</div>`;
+        } else {
+          html += `<div class="text-list">`;
+          html += filtered
+            .map(item => {
+              if (item.variants) {
+                const variantControls = item.variants
+                  .map(v => {
+                    const sku = `${item.id}_${v.label}`;
+                    return `
+                      <div class="variant-item">
+                        <span class="variant-label">${v.label} ₹${v.price}</span>
+                        <div data-slot="${sku}">${controlHTML(sku)}</div>
+                      </div>
+                    `;
+                  })
+                  .join("");
+                return `
+                  <div class="text-row">
+                    <div class="text-row-info">
+                      <div class="text-row-name">
+                        <span class="diet-dot ${item.veg ? "" : "nonveg"}"></span>
+                        <span>${item.name}</span>
+                      </div>
+                      <div class="text-row-desc">Select portion size →</div>
+                    </div>
+                    <div class="variant-group">${variantControls}</div>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="text-row">
+                  <div class="text-row-info">
+                    <div class="text-row-name">
+                      <span class="diet-dot ${item.veg ? "" : "nonveg"}"></span>
+                      <span>${item.name}</span>
+                    </div>
+                    ${item.desc ? `<div class="text-row-desc">${item.desc}</div>` : ""}
+                    <div class="text-row-price">₹${item.price}</div>
+                  </div>
+                  <div data-slot="${item.id}">${controlHTML(item.id)}</div>
+                </div>
+              `;
+            })
+            .join("");
+          html += `</div>`;
+        }
+
+        html += `</section>`;
+      });
+
+      menuContainer.innerHTML =
+        totalMatched > 0
+          ? html
+          : `<div class="empty-msg">No dishes found matching "${searchQuery}". Try another word.</div>`;
+    }
+
+    function updateCartUI(changedSku) {
+      if (changedSku) {
+        document.querySelectorAll(`[data-slot="${changedSku}"]`).forEach(slot => {
+          slot.innerHTML = controlHTML(changedSku);
+        });
+      }
+
+      let count = 0;
+      let total = 0;
+      Object.entries(cart).forEach(([sku, qty]) => {
+        if (qty > 0 && SKU_MAP[sku]) {
+          count += qty;
+          total += SKU_MAP[sku].price * qty;
+        }
+      });
+
+      const cartBar = document.getElementById("cartBar");
+      document.getElementById("cartCount").textContent = `${count} Item${count === 1 ? "" : "s"}`;
+      document.getElementById("cartTotal").textContent = `₹${total}`;
+      document.getElementById("modalTotal").textContent = `₹${total}`;
+
+      if (count > 0) {
+        cartBar.classList.add("visible");
+      } else {
+        cartBar.classList.remove("visible");
+        document.getElementById("orderModal").classList.remove("open");
+      }
+    }
+
+    document.body.addEventListener("click", e => {
+      const btn = e.target.closest("[data-action]");
+      if (btn) {
+        const sku = btn.dataset.sku;
+        const action = btn.dataset.action;
+        if (action === "add" || action === "inc") cart[sku] = (cart[sku] || 0) + 1;
+        if (action === "dec") cart[sku] = Math.max(0, (cart[sku] || 0) - 1);
+        updateCartUI(sku);
+        if (document.getElementById("orderModal").classList.contains("open")) renderModalItems();
+        return;
+      }
+
+      const modeBtn = e.target.closest(".mode-btn");
+      if (modeBtn) {
+        activeMode = modeBtn.dataset.mode;
+        activeCat = "all";
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === modeBtn));
+        renderCategoryPills();
+        renderMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const catBtn = e.target.closest(".cat-btn");
+      if (catBtn) {
+        activeCat = catBtn.dataset.cat;
+        renderCategoryPills();
+        renderMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("vegToggle").addEventListener("click", function () {
+      vegOnly = !vegOnly;
+      this.classList.toggle("active", vegOnly);
+      renderMenu();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    function renderModalItems() {
+      const list = document.getElementById("cartItemsList");
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      list.innerHTML = entries
+        .map(([sku, qty]) => {
+          const item = SKU_MAP[sku];
+          return `
+            <div class="cart-item-row">
+              <div>
+                <div style="font-weight:700;font-size:13.5px;">${item.name}</div>
+                <div style="font-size:12px;color:#6b7280;">₹${item.price} × ${qty} = ₹${item.price * qty}</div>
+              </div>
+              ${controlHTML(sku)}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("cartBar").addEventListener("click", () => {
+      renderModalItems();
+      document.getElementById("orderModal").classList.add("open");
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("orderModal").classList.remove("open");
+    });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      const tableNo = modalTableInput.value.trim();
+      if (!tableNo) {
+        alert("Please enter your Table Number (written near the QR sticker).");
+        modalTableInput.focus();
+        return;
+      }
+
+      let total = 0;
+      const lines = [];
+      Object.entries(cart).forEach(([sku, qty]) => {
+        if (qty > 0 && SKU_MAP[sku]) {
+          const item = SKU_MAP[sku];
+          const sub = item.price * qty;
+          total += sub;
+          lines.push(`• ${qty}x ${item.name} — ₹${sub}`);
+        }
+      });
+
+      const note = document.getElementById("orderNote").value.trim();
+      const message =
+        `🍽️ *NEW TABLE ORDER — ${RESTAURANT_NAME}*\n` +
+        `📍 *Table No:* ${tableNo}\n\n` +
+        lines.join("\n") +
+        `\n\n💰 *Total Bill: ₹${total}*` +
+        (note ? `\n📝 *Note:* ${note}` : "");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    // Boot
+    renderCategoryPills();
+    renderMenu();
+  </script>
+</body>
+</html>
 
